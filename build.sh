@@ -4,11 +4,12 @@
 set -e
 cd "$(dirname "$0")"
 
-if [ -z "$ANDROID_HOME" ] && [ -d "$HOME/workspace/terminal-launcher/toolchain/android-sdk" ]; then
-  ANDROID_HOME="$HOME/workspace/terminal-launcher/toolchain/android-sdk"
-fi
-if [ -z "$JAVA_HOME" ] && [ -d "$HOME/workspace/terminal-launcher/toolchain/jdk" ]; then
-  JAVA_HOME="$HOME/workspace/terminal-launcher/toolchain/jdk"
+ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+for d in "$HOME/.local/toolchain/android-sdk" "$HOME/Android/Sdk" /usr/local/lib/android/sdk; do
+  if [ -z "$ANDROID_HOME" ] && [ -d "$d" ]; then ANDROID_HOME="$d"; fi
+done
+if [ -z "${JAVA_HOME:-}" ] && [ -d "$HOME/.local/toolchain/jdk17" ]; then
+  JAVA_HOME="$HOME/.local/toolchain/jdk17"
 fi
 export ANDROID_HOME JAVA_HOME
 export PATH="$JAVA_HOME/bin:$PATH"
