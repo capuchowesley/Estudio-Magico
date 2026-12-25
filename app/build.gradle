@@ -1,8 +1,8 @@
 plugins { id 'com.android.application' }
 def ksFile = System.getenv("KEYSTORE_FILE")
 def ksPassword = System.getenv("KEYSTORE_PASSWORD")
-def ksAlias = System.getenv("KEY_ALIAS")
-def keyPassword = System.getenv("KEY_PASSWORD")
+def aliasName = System.getenv("KEY_ALIAS")
+def keyPass = System.getenv("KEY_PASSWORD")
 android {
     namespace "br.com.meuid.estudiomagico"
     compileSdk 35
@@ -14,7 +14,7 @@ android {
         versionName "1.1"
     }
     signingConfigs {
-        if (ksFile) { release { storeFile file(ksFile); storePassword ksPassword; keyAlias ksAlias; keyPassword keyPassword } }
+        if (ksFile) { release { storeFile file(ksFile); storePassword ksPassword; keyAlias aliasName; keyPassword keyPass } }
     }
     buildTypes { release { if (ksFile) signingConfig signingConfigs.release } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
